@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Maria's Food — Portal do Parceiro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR FIXA (CONTROLE DE VOZ + IDENTIDADE) -->
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="10" fill="#4B5E3C"/>
+          <path d="M9 22C9 16.5 13 12 18 12C23 12 27 16.5 27 22H9Z" fill="#FAF7F2"/>
+          <circle cx="18" cy="10" r="2.2" fill="#C0603A"/>
+          <rect x="7" y="24" width="22" height="3" rx="1.5" fill="#C0603A"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-name">Maria's Food</span>
+        <span class="brand-tag">Parceiros</span>
+      </div>
+    </div>
+
+    <div class="voice-controls">
+      <button id="btn-repeat-voice" class="btn-voice-icon" type="button" aria-label="Ouvir instrução novamente" title="Ouvir de novo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span>Ouvir</span>
+      </button>
+
+      <button id="btn-toggle-mute" class="btn-voice-toggle" type="button" aria-pressed="false">
+        <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span id="mute-label">Som</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- LEGENDA VISUAL DA FALA -->
+  <div id="speech-banner" class="speech-banner" aria-live="polite">
+    <span class="speech-dot"></span>
+    <p id="speech-text">Toque em Criar Conta para começar a vender sua comida.</p>
+  </div>
+
+  <!-- =========================================================
+       1. TELA LANDING / PORTAL PARCEIROS (ESTILO IFOOD PARCEIROS)
+       ========================================================= -->
+  <main id="screen-landing" class="screen active">
+    <section class="hero-card">
+      <div class="hero-badge">Fácil • Com Voz • Sem Complicação</div>
+      <h1>Venda sua comida para todo o bairro</h1>
+      <p class="hero-sub">Feito para você cadastrar sua cozinha, seus pratos e receber pedidos com botões grandes e ajuda por voz.</p>
+
+      <div class="hero-actions">
+        <button id="btn-start-register" class="btn-primary-lg" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <line x1="20" y1="8" x2="20" y2="14"></line>
+            <line x1="23" y1="11" x2="17" y2="11"></line>
+          </svg>
+          <span>CRIAR CONTA</span>
+        </button>
+
+        <button id="btn-start-login" class="btn-secondary-lg" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+          <span>JÁ TENHO CONTA (ENTRAR)</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="steps-preview">
+      <h2>Como funciona no Maria's Food</h2>
+      <div class="benefit-grid">
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+            </svg>
+          </div>
+          <div>
+            <strong>Fale pelo microfone</strong>
+            <span>Não precisa saber escrever: aperte o botão e fale seu nome e seus pratos.</span>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <div>
+            <strong>Monte sua loja rápido</strong>
+            <span>Escolha o tipo de comida por desenhos e marque como quer receber.</span>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </div>
+          <div>
+            <strong>Aviso falado de pedido</strong>
+            <span>Quando o cliente pedir, o aplicativo avisa em voz alta para você aceitar.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       2. FLUXO GUIADO DE CADASTRO (1 PASSO POR TELA, SEM CPF)
+       ========================================================= -->
+  <section id="screen-register" class="screen">
+    <div class="wizard-header">
+      <button id="reg-btn-back" class="btn-back" type="button" aria-label="Voltar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Voltar</span>
+      </button>
+      <div id="reg-dots" class="step-dots" aria-label="Progresso do cadastro"></div>
+    </div>
+
+    <div class="wizard-card" id="reg-card">
+      <div class="wizard-icon" id="reg-icon"></div>
+      <h2 id="reg-question" class="wizard-title">Qual é o seu nome?</h2>
+      <p id="reg-hint" class="wizard-hint">Digite ou aperte o microfone para falar.</p>
+
+      <!-- Campo de texto (Nome / E-mail) -->
+      <div id="reg-text-area" class="input-group">
+        <input id="reg-text-input" type="text" class="big-input" autocomplete="off" />
+        <button id="reg-mic-btn" class="btn-mic" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="23"></line>
+          </svg>
+          <span id="reg-mic-label">FALAR PELO MICROFONE</span>
+        </button>
+      </div>
+
+      <!-- Visor Numérico + Teclado Próprio (Celular / Senha) -->
+      <div id="reg-num-area" class="num-area hidden">
+        <div id="reg-num-display" class="num-display">(__) _____-____</div>
+        <div class="numpad" data-target="register">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" class="num-clear" data-key="clear">Limpar</button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" class="num-del" data-key="del" aria-label="Apagar">⌫</button>
+        </div>
+      </div>
+
+      <p id="reg-error" class="error-msg hidden"></p>
+
+      <div class="wizard-actions">
+        <button id="reg-btn-skip" class="btn-skip hidden" type="button">NÃO TENHO E-MAIL (PULAR)</button>
+        <button id="reg-btn-next" class="btn-confirm-lg" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>CONFIRMAR</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. FLUXO GUIADO DE LOGIN (CELULAR + SENHA 4 NÚMEROS)
+       ========================================================= -->
+  <section id="screen-login" class="screen">
+    <div class="wizard-header">
+      <button id="login-btn-back" class="btn-back" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Voltar</span>
+      </button>
+      <div id="login-dots" class="step-dots"></div>
+    </div>
+
+    <div class="wizard-card" id="login-card">
+      <div class="wizard-icon" id="login-icon"></div>
+      <h2 id="login-question" class="wizard-title">Qual é o seu celular?</h2>
+      <p id="login-hint" class="wizard-hint">Digite seu número com DDD.</p>
+
+      <div id="login-num-display" class="num-display">(__) _____-____</div>
+      <div class="numpad" data-target="login">
+        <button type="button" data-key="1">1</button>
+        <button type="button" data-key="2">2</button>
+        <button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button>
+        <button type="button" data-key="5">5</button>
+        <button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button>
+        <button type="button" data-key="8">8</button>
+        <button type="button" data-key="9">9</button>
+        <button type="button" class="num-clear" data-key="clear">Limpar</button>
+        <button type="button" data-key="0">0</button>
+        <button type="button" class="num-del" data-key="del" aria-label="Apagar">⌫</button>
+      </div>
+
+      <p id="login-error" class="error-msg hidden"></p>
+
+      <div id="login-not-found-box" class="alert-box hidden">
+        <p>Não encontramos conta com esse número.</p>
+        <button id="btn-go-register-from-login" class="btn-primary-lg" type="button">CRIAR CONTA AGORA</button>
+      </div>
+
+      <div class="wizard-actions">
+        <button id="login-btn-next" class="btn-confirm-lg" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>CONTINUAR</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. PAINEL DO PARCEIRO (LAYOUT IFOOD PARCEIROS + ABAS)
+       ========================================================= -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <!-- ABA 1: INÍCIO -->
+    <section id="tab-home" class="tab-view active">
+      <div class="store-status-card" id="store-status-card">
+        <div class="store-status-info">
+          <span class="store-greeting" id="home-greeting">Olá, Vendedor!</span>
+          <h2 id="home-store-name">Minha Cozinha</h2>
+          <p id="home-store-status-text">Loja fechada no momento</p>
+        </div>
+        <button id="btn-toggle-store" class="status-pill closed" type="button">
+          <span class="status-dot"></span>
+          <span id="status-pill-label">FECHADA</span>
+        </button>
+      </div>
+
+      <!-- Resumo do Dia -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Novos</span>
+          <strong class="kpi-value" id="kpi-new">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Em preparo</span>
+          <strong class="kpi-value" id="kpi-prep">0</strong>
+        </div>
+        <div class="kpi-card highlight">
+          <span class="kpi-label">Vendido hoje</span>
+          <strong class="kpi-value" id="kpi-sales">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <!-- Checklist Primeiros Passos (User Story Mapping) -->
+      <div id="onboarding-checklist" class="checklist-card">
+        <h3>Primeiros passos para vender</h3>
+        <div class="check-item done">
+          <span class="check-circle">✓</span>
+          <span>1. Conta criada</span>
+        </div>
+        <button id="step-setup-store" class="check-item action" type="button">
+          <span class="check-circle" id="check-store-icon">2</span>
+          <span id="check-store-text">2. Cadastrar minha loja e pagamentos</span>
+          <span class="check-arrow">›</span>
+        </button>
+        <button id="step-setup-product" class="check-item action" type="button">
+          <span class="check-circle" id="check-prod-icon">3</span>
+          <span id="check-prod-text">3. Cadastrar meu primeiro produto</span>
+          <span class="check-arrow">›</span>
+        </button>
+        <button id="step-test-order" class="check-item action" type="button">
+          <span class="check-circle" id="check-order-icon">4</span>
+          <span id="check-order-text">4. Simular primeiro pedido de cliente</span>
+          <span class="check-arrow">›</span>
+        </button>
+      </div>
+
+      <!-- Atalho Rápido -->
+      <div class="quick-banner">
+        <div>
+          <strong>Quer testar como funciona?</strong>
+          <p>Simule um cliente fazendo pedido agora.</p>
+        </div>
+        <button id="btn-home-sim-order" class="btn-terra-sm" type="button">PEDIDO TESTE</button>
+      </div>
+    </section>
+
+    <!-- ABA 2: PEDIDOS (CONFIRMAR E FINALIZAR PEDIDO) -->
+    <section id="tab-orders" class="tab-view">
+      <div class="section-header-row">
+        <h2>Pedidos</h2>
+        <button id="btn-sim-order" class="btn-terra-sm" type="button">+ PEDIDO DE TESTE</button>
+      </div>
+
+      <div class="order-stages" role="tablist">
+        <button class="stage-btn active" data-stage="new" type="button">Novos <span id="cnt-new">0</span></button>
+        <button class="stage-btn" data-stage="prep" type="button">Preparo <span id="cnt-prep">0</span></button>
+        <button class="stage-btn" data-stage="ready" type="button">Prontos <span id="cnt-ready">0</span></button>
+        <button class="stage-btn" data-stage="done" type="button">Enviados <span id="cnt-done">0</span></button>
+      </div>
+
+      <div id="orders-list" class="orders-list"></div>
+    </section>
+
+    <!-- ABA 3: CARDÁPIO (CADASTRAR E EDITAR PRODUTOS) -->
+    <section id="tab-menu" class="tab-view">
+      <div class="section-header-row">
+        <h2>Meu Cardápio</h2>
+      </div>
+      <div id="products-list" class="products-list"></div>
+      <div class="sticky-bottom-action">
+        <button id="btn-open-new-product" class="btn-primary-lg" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>NOVO PRODUTO</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ABA 4: PERFIL & MINHA LOJA (CADASTRAR LOJA, PAGAMENTOS E EDITAR CONTA) -->
+    <section id="tab-profile" class="tab-view">
+      <h2>Minha Loja e Conta</h2>
+
+      <div class="profile-card">
+        <div class="profile-card-head">
+          <h3>Dados da Loja</h3>
+          <button id="btn-edit-store" class="btn-outline-sm" type="button">Editar Loja</button>
+        </div>
+        <p><strong>Nome:</strong> <span id="prof-store-name">Não cadastrado</span></p>
+        <p><strong>O que vende:</strong> <span id="prof-store-cat">Não escolhido</span></p>
+        <p><strong>Pagamentos:</strong> <span id="prof-store-pay">Não configurado</span></p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-card-head">
+          <h3>Minhas Informações</h3>
+          <button id="btn-edit-account" class="btn-outline-sm" type="button">Editar Dados</button>
+        </div>
+        <p><strong>Nome:</strong> <span id="prof-user-name">-</span></p>
+        <p><strong>Celular:</strong> <span id="prof-user-phone">-</span></p>
+        <p><strong>E-mail:</strong> <span id="prof-user-email">Não informado</span></p>
+      </div>
+
+      <button id="btn-logout" class="btn-danger-outline" type="button">SAIR DA CONTA</button>
+    </section>
+
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR (ESTILO PARCEIROS) -->
+    <nav class="bottom-nav" aria-label="Menu principal">
+      <button class="nav-btn active" data-tab="tab-home" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Início</span>
+      </button>
+
+      <button class="nav-btn" data-tab="tab-orders" type="button">
+        <div class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span id="nav-order-badge" class="nav-badge hidden">0</span>
+        </div>
+        <span>Pedidos</span>
+      </button>
+
+      <button class="nav-btn" data-tab="tab-menu" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+          <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+          <line x1="6" y1="1" x2="6" y2="4"></line>
+          <line x1="10" y1="1" x2="10" y2="4"></line>
+          <line x1="14" y1="1" x2="14" y2="4"></line>
+        </svg>
+        <span>Cardápio</span>
+      </button>
+
+      <button class="nav-btn" data-tab="tab-profile" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Loja</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: CADASTRAR / EDITAR LOJA E FORMAS DE PAGAMENTO
+       ========================================================= -->
+  <div id="modal-store" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Configurar Minha Loja</h3>
+        <button class="btn-close-modal" data-close="modal-store" type="button">✕</button>
+      </div>
+
+      <label class="field-label">1. Nome da sua loja ou cozinha</label>
+      <div class="input-with-mic">
+        <input id="store-name-input" type="text" class="big-input" placeholder="Ex: Marmitas da Maria" />
+        <button id="btn-mic-store" class="btn-mic-sq" type="button" aria-label="Falar nome da loja">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          </svg>
+        </button>
+      </div>
+
+      <label class="field-label">2. O que você vende? (Toque para escolher)</label>
+      <div class="visual-choice-grid" id="store-category-grid">
+        <button type="button" class="choice-tile" data-cat="Marmitas e Refeições">
+          <span class="tile-emoji">🍲</span>
+          <span>Marmitas</span>
+        </button>
+        <button type="button" class="choice-tile" data-cat="Bolos e Doces">
+          <span class="tile-emoji">🍰</span>
+          <span>Bolos e Doces</span>
+        </button>
+        <button type="button" class="choice-tile" data-cat="Salgados e Lanches">
+          <span class="tile-emoji">🥟</span>
+          <span>Salgados</span>
+        </button>
+        <button type="button" class="choice-tile" data-cat="Bebidas e Sucos">
+          <span class="tile-emoji">🧃</span>
+          <span>Sucos</span>
+        </button>
+      </div>
+
+      <label class="field-label">3. Como o cliente pode pagar?</label>
+      <div class="visual-choice-grid cols-3" id="store-payment-grid">
+        <button type="button" class="choice-tile pay-tile" data-pay="Pix">
+          <span class="tile-emoji">📱</span>
+          <span>Pix</span>
+        </button>
+        <button type="button" class="choice-tile pay-tile" data-pay="Dinheiro">
+          <span class="tile-emoji">💵</span>
+          <span>Dinheiro</span>
+        </button>
+        <button type="button" class="choice-tile pay-tile" data-pay="Cartão">
+          <span class="tile-emoji">💳</span>
+          <span>Cartão</span>
+        </button>
+      </div>
+
+      <button id="btn-save-store" class="btn-confirm-lg" type="button">
+        <span>SALVAR MINHA LOJA</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: CADASTRAR / EDITAR PRODUTO (FOTO + TECLADO PREÇO)
+       ========================================================= -->
+  <div id="modal-product" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modal-prod-title">Novo Produto</h3>
+        <button class="btn-close-modal" data-close="modal-product" type="button">✕</button>
+      </div>
+
+      <label class="field-label">1. Foto ou desenho do prato</label>
+      <div class="photo-picker-row">
+        <label class="btn-camera-pick">
+          <input id="prod-photo-input" type="file" accept="image/*" capture="environment" class="hidden" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+          <span>TIRAR FOTO</span>
+        </label>
+        <div id="prod-photo-preview" class="photo-preview-box">🍽️</div>
+      </div>
+
+      <div class="emoji-quick-row" id="prod-emoji-row">
+        <button type="button" data-emoji="🍲">🍲</button>
+        <button type="button" data-emoji="🍗">🍗</button>
+        <button type="button" data-emoji="🍰">🍰</button>
+        <button type="button" data-emoji="🥟">🥟</button>
+        <button type="button" data-emoji="🍔">🍔</button>
+        <button type="button" data-emoji="🧃">🧃</button>
+      </div>
+
+      <label class="field-label">2. Nome da comida ou produto</label>
+      <div class="input-with-mic">
+        <input id="prod-name-input" type="text" class="big-input" placeholder="Ex: Marmita Frango Assado" />
+        <button id="btn-mic-prod" class="btn-mic-sq" type="button" aria-label="Falar nome do produto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          </svg>
+        </button>
+      </div>
+
+      <label class="field-label">3. Preço (digite os números)</label>
+      <div id="prod-price-display" class="num-display price-display">R$ 0,00</div>
+      <div class="numpad compact" data-target="price">
+        <button type="button" data-key="1">1</button>
+        <button type="button" data-key="2">2</button>
+        <button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button>
+        <button type="button" data-key="5">5</button>
+        <button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button>
+        <button type="button" data-key="8">8</button>
+        <button type="button" data-key="9">9</button>
+        <button type="button" class="num-clear" data-key="clear">Zerar</button>
+        <button type="button" data-key="0">0</button>
+        <button type="button" class="num-del" data-key="del">⌫</button>
+      </div>
+
+      <button id="btn-save-product" class="btn-confirm-lg" type="button">
+        <span>SALVAR PRODUTO</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: EDITAR MINHAS INFORMAÇÕES (CONTA DO VENDEDOR)
+       ========================================================= -->
+  <div id="modal-account" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Editar Minhas Informações</h3>
+        <button class="btn-close-modal" data-close="modal-account" type="button">✕</button>
+      </div>
+
+      <label class="field-label">Seu Nome</label>
+      <input id="edit-acc-name" type="text" class="big-input" />
+
+      <label class="field-label">Seu Celular (11 números com DDD)</label>
+      <input id="edit-acc-phone" type="tel" maxlength="11" class="big-input" />
+
+      <label class="field-label">Seu E-mail (opcional)</label>
+      <input id="edit-acc-email" type="email" class="big-input" />
+
+      <label class="field-label">Senha de 4 números</label>
+      <input id="edit-acc-pin" type="password" inputmode="numeric" maxlength="4" class="big-input" />
+
+      <button id="btn-save-account" class="btn-confirm-lg" type="button">
+        <span>SALVAR ALTERAÇÕES</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
